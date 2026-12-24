@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ikatan.sg — Singapore Muslim Wedding E-Card &amp; Walimatulurus Concierge</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            editorial: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FAF7F5',
+            espresso: '#3B2F2F',
+            taupe: '#7A6B69',
+            blush: {
+              50: '#FDF7F7',
+              100: '#F9ECEB',
+              200: '#F4E1E0',
+              300: '#E8C6C4',
+              500: '#C98C89',
+            },
+            sage: {
+              50: '#F4F7F5',
+              100: '#E8EFEA',
+              200: '#D8E2DC',
+              300: '#BACBC1',
+              500: '#6D8576',
+              700: '#4E6356',
+            },
+            champagne: {
+              100: '#F7F1E8',
+              200: '#EDE0CD',
+              400: '#C8A97E',
+              600: '#9F7E4F',
+            },
+            burgundy: {
+              700: '#641F28',
+              800: '#4D161D',
+              900: '#350E13',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF7F5;
+      color: #3B2F2F;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+
+    /* 3D Gatefold Envelope Perspective */
+    .gatefold-scene {
+      perspective: 1600px;
+    }
+    .gatefold-wrapper {
+      position: relative;
+      width: 100%;
+      min-height: 540px;
+      border-radius: 1.75rem;
+      overflow: hidden;
+      box-shadow: 0 24px 60px -18px rgba(59, 47, 47, 0.28);
+    }
+
+    /* Inner Card Reveal */
+    .gatefold-inner {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      background: #FFFFFF;
+      border-radius: 1.75rem;
+      transition: transform 0.7s ease, opacity 0.6s ease;
+    }
+
+    /* Closed Gatefold Flaps Overlay */
+    .gatefold-flaps {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      pointer-events: auto;
+      cursor: pointer;
+      transition: opacity 0.45s ease 0.55s, visibility 0.45s ease 0.55s;
+    }
+    .gatefold-scene.is-open .gatefold-flaps {
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .gatefold-flap {
+      position: relative;
+      width: 50%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.16);
+    }
+    .gatefold-flap-left {
+      transform-origin: left center;
+      border-right: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .gatefold-flap-right {
+      transform-origin: right center;
+      border-left: 1px solid rgba(0, 0, 0, 0.22);
+    }
+    .gatefold-scene.is-open .gatefold-flap-left {
+      transform: rotateY(-168deg);
+    }
+    .gatefold-scene.is-open .gatefold-flap-right {
+      transform: rotateY(168deg);
+    }
+
+    /* Theme Finishes for Gatefold Envelope */
+    .env-theme-burgundy .gatefold-flap {
+      background: radial-gradient(circle at 25% 25%, #6B212A 0%, #4A141B 55%, #310B10 100%);
+      color: rgba(244, 210, 210, 0.28);
+    }
+    .env-theme-blush .gatefold-flap {
+      background: radial-gradient(circle at 25% 25%, #F6E4E3 0%, #E7C7C5 60%, #D9B0AD 100%);
+      color: rgba(130, 82, 80, 0.28);
+    }
+    .env-theme-sage .gatefold-flap {
+      background: radial-gradient(circle at 25% 25%, #DFE8E2 0%, #C6D5CC 60%, #B0C4B8 100%);
+      color: rgba(65, 92, 76, 0.28);
+    }
+    .env-theme-champagne .gatefold-flap {
+      background: radial-gradient(circle at 25% 25%, #FAF4EA 0%, #EBDEC9 60%, #DECBA9 100%);
+      color: rgba(128, 98, 56, 0.28);
+    }
+
+    /* Wax Seal Seam Emblem */
+    .seam-seal {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 30;
+      transition: transform 0.35s ease, opacity 0.35s ease, visibility 0.35s ease;
+    }
+    .gatefold-scene.is-open .seam-seal {
+      opacity: 0;
+      visibility: hidden;
+      transform: translate(-50%, -50%) scale(0.6);
+      pointer-events: none;
+    }
+
+    /* Tap Envelope Badge — hides completely once opened */
+    .tap-hint-badge {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 35;
+      transition: opacity 0.3s ease;
+    }
+    .gatefold-scene.is-open .tap-hint-badge {
+      display: none !important;
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    /* Soft Scrollbar for Internal Demo */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blush-200 selection:text-espresso">
+
+  <!-- PREVIEW MODE Ribbon (Shown in Guest Mode when status === 'draft') -->
+  <div id="preview-ribbon" class="hidden bg-champagne-600 text-white text-[11px] font-bold tracking-widest uppercase text-center py-2 px-4 sticky top-0 z-[60] shadow-sm">
+    PREVIEW MODE &mdash; Unpaid Draft &bull; Publish in Builder to Remove This Ribbon &amp; Unlock Guest CRM
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-[100] hidden max-w-sm rounded-2xl bg-espresso text-white px-4 py-3 text-xs font-medium shadow-2xl border border-champagne-400/30">
+    <span id="toast-text">Notification</span>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header id="site-header" class="sticky top-0 z-50 bg-cream/90 backdrop-blur-md border-b border-blush-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <a href="?" class="flex items-center gap-2 shrink-0">
+        <span class="w-8 h-8 rounded-full bg-blush-200 flex items-center justify-center font-editorial font-bold text-espresso text-lg">I</span>
+        <span class="font-editorial text-2xl font-semibold tracking-tight text-espresso">Ikatan<span class="text-champagne-600">.sg</span></span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-xs font-semibold text-taupe uppercase tracking-wider">
+        <a href="#showcase" class="hover:text-espresso transition">Live E-Card</a>
+        <a href="#customizer" class="hover:text-espresso transition">Builder</a>
+        <a href="#dashboard" class="hover:text-espresso transition">Guest CRM</a>
+        <a href="#pricing" class="hover:text-espresso transition">Packages</a>
+        <a href="#faq" class="hover:text-espresso transition">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="?mode=build#customizer" class="px-4 py-2 rounded-full bg-espresso text-white text-xs font-semibold hover:bg-burgundy-800 transition shadow-sm">
+          Create Your Card
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="relative overflow-hidden pt-12 pb-16 sm:pt-20 sm:pb-24">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blush-100 border border-blush-200 text-xs font-semibold text-espresso mb-6">
+        <span class="w-2 h-2 rounded-full bg-sage-500 animate-pulse"></span>
+        Built for Singapore Muslim Weddings &bull; Walimatulurus Concierge
+      </div>
+
+      <h1 class="font-editorial text-4xl sm:text-6xl lg:text-7xl font-semibold text-espresso leading-[1.06] tracking-tight mb-5">
+        More Than an E-Card.<br />
+        Your Complete <span class="italic text-champagne-600">Walimatulurus</span> Concierge.
+      </h1>
+
+      <p class="max-w-2xl mx-auto text-sm sm:text-base text-taupe leading-relaxed mb-8">
+        Unfold an embossed floral gatefold invitation tailored for Singapore couples—complete with
+        <strong>Akad Nikah &amp; Bersanding smart routing</strong>, exact <strong>Masjid / HDB Void Deck drop-off pins</strong>,
+        <strong>PayNow Salam Kaut QR</strong>, and a <strong>$0-fee personal WhatsApp Guest CRM</strong>.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <a href="?mode=build#customizer" class="px-6 py-3.5 rounded-full bg-espresso text-white text-sm font-semibold hover:bg-burgundy-800 transition shadow-lg">
+          Build Your E-Card Free
+        </a>
+        <a href="#showcase" class="px-6 py-3.5 rounded-full bg-white border border-blush-200 text-espresso text-sm font-semibold hover:bg-blush-50 transition">
+          Open Live Invitation Demo
+        </a>
+      </div>
+
+      <!-- Mini Trust Highlights -->
+      <div class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl mx-auto">
+        <div class="bg-white/80 rounded-2xl p-3 border border-blush-200/70">
+          <div class="font-editorial text-2xl font-bold text-espresso">4 Langs</div>
+          <div class="text-[11px] text-taupe">EN &bull; Melayu &bull; 中文 &bull; தமிழ்</div>
+        </div>
+        <div class="bg-white/80 rounded-2xl p-3 border border-blush-200/70">
+          <div class="font-editorial text-2xl font-bold text-espresso">$0 API</div>
+          <div class="text-[11px] text-taupe">Personal WhatsApp CRM</div>
+        </div>
+        <div class="bg-white/80 rounded-2xl p-3 border border-blush-200/70">
+          <div class="font-editorial text-2xl font-bold text-espresso">100% Halal</div>
+          <div class="text-[11px] text-taupe">Dietary &amp; Seating Ready</div>
+        </div>
+        <div class="bg-white/80 rounded-2xl p-3 border border-blush-200/70">
+          <div class="font-editorial text-2xl font-bold text-espresso">PayNow QR</div>
+          <div class="text-[11px] text-taupe">Auto Salam Kaut Tag</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Live E-Card Gatefold Showcase -->
+  <section id="showcase" class="py-12 sm:py-16 bg-gradient-to-b from-cream via-blush-50/70 to-cream border-y border-blush-200/70">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div id="showcase-heading" class="text-center mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-champagne-600">Interactive Live Experience</span>
+        <h2 class="font-editorial text-3xl sm:text-5xl font-semibold text-espresso mt-1">
+          Tap the Envelope to Unfold
+        </h2>
+        <p class="text-sm text-taupe mt-2">Choose an embossed floral finish below, then click the seal to reveal the wedding concierge.</p>
+
+        <!-- Theme Selector Pills -->
+        <div id="theme-selector-bar" class="mt-5 flex flex-wrap items-center justify-center gap-2">
+          <button onclick="setEnvelopeTheme('burgundy')" data-theme-btn="burgundy" class="theme-pill px-4 py-2 rounded-full text-xs font-semibold border border-espresso bg-espresso text-white cursor-pointer transition">
+            Burgundy Velvet
+          </button>
+          <button onclick="setEnvelopeTheme('blush')" data-theme-btn="blush" class="theme-pill px-4 py-2 rounded-full text-xs font-semibold border border-blush-300 bg-white text-espresso hover:bg-blush-100 cursor-pointer transition">
+            Blush Peony
+          </button>
+          <button onclick="setEnvelopeTheme('sage')" data-theme-btn="sage" class="theme-pill px-4 py-2 rounded-full text-xs font-semibold border border-sage-300 bg-white text-espresso hover:bg-sage-100 cursor-pointer transition">
+            Sage Botanical
+          </button>
+          <button onclick="setEnvelopeTheme('champagne')" data-theme-btn="champagne" class="theme-pill px-4 py-2 rounded-full text-xs font-semibold border border-champagne-400 bg-white text-espresso hover:bg-champagne-100 cursor-pointer transition">
+            Champagne Ivory
+          </button>
+        </div>
+      </div>
+
+      <!-- Personalized Guest Greeting Banner (visible when URL params present) -->
+      <div id="personalized-banner" class="hidden max-w-md mx-auto mb-4 px-4 py-2.5 rounded-2xl bg-sage-100 border border-sage-300 text-center text-xs text-espresso font-medium">
+        Assalamualaikum <strong id="banner-guest-name">Guest</strong> — this invitation is personalized for you.
+      </div>
+
+      <!-- Gatefold Container -->
+      <div class="max-w-lg mx-auto">
+        <div id="gatefold-scene" class="gatefold-scene env-theme-burgundy">
+          <div class="gatefold-wrapper bg-white border border-blush-200/80">
+
+            <!-- Inner Opened Wedding Concierge Card -->
+            <div class="gatefold-inner p-5 sm:p-6 flex flex-col">
+              <!-- Top Card Bar -->
+              <div class="flex items-center justify-between gap-2 pb-3 border-b border-blush-100">
+                <button onclick="closeEnvelope()" class="px-3 py-1.5 rounded-full bg-cream border border-blush-200 text-[11px] font-semibold text-espresso hover:bg-blush-100 transition cursor-pointer">
+                  &larr; Close Envelope
+                </button>
+                <div class="flex items-center gap-1">
+                  <button onclick="setCardLang('en')" data-lang="en" class="lang-btn px-2 py-1 rounded-full text-[10px] font-bold bg-espresso text-white cursor-pointer">EN</button>
+                  <button onclick="setCardLang('ms')" data-lang="ms" class="lang-btn px-2 py-1 rounded-full text-[10px] font-bold bg-cream text-taupe hover:bg-blush-100 cursor-pointer">MS</button>
+                  <button onclick="setCardLang('zh')" data-lang="zh" class="lang-btn px-2 py-1 rounded-full text-[10px] font-bold bg-cream text-taupe hover:bg-blush-100 cursor-pointer">中文</button>
+                  <button onclick="setCardLang('ta')" data-lang="ta" class="lang-btn px-2 py-1 rounded-full text-[10px] font-bold bg-cream text-taupe hover:bg-blush-100 cursor-pointer">தமிழ்</button>
+                </div>
+              </div>
+
+              <!-- Bismillah & Couple Header -->
+              <div class="text-center pt-5 pb-4">
+                <p id="card-bismillah" class="text-[11px] uppercase tracking-[0.22em] text-champagne-600 font-semibold">Bismillahirrahmanirrahim</p>
+                <p id="card-greeting" class="text-xs text-taupe mt-1">Assalamualaikum &amp; warm greetings</p>
+                <h3 id="card-couple-names" class="font-editorial text-4xl font-semibold text-espresso mt-2 leading-tight">
+                  Aisyah &amp; Amirul
+                </h3>
+                <p id="card-parents-line" class="text-[11px] text-taupe mt-2 leading-relaxed">
+                  Together with En. Rahman &amp; Pn. Faridah &amp; En. Kassim &amp; Pn. Zainab
+                </p>
+                <div class="inline-flex items-center gap-2 mt-3 px-3.5 py-1 rounded-full bg-blush-50 border border-blush-200 text-xs font-semibold text-espresso">
+                  <span id="card-date">Saturday, 24 Oct 2026</span>
+                </div>
+              </div>
+
+              <!-- Smart Guest Tier & Table Pass Preview -->
+              <div class="flex flex-wrap items-center justify-center gap-2 mb-4">
+                <button onclick="setGuestPersona('vip')" id="persona-vip" class="px-3 py-1 rounded-full text-[11px] font-semibold bg-sage-500 text-white cursor-pointer transition">
+                  VIP Family (Akad + Walimah)
+                </button>
+                <button onclick="setGuestPersona('colleague')" id="persona-colleague" class="px-3 py-1 rounded-full text-[11px] font-semibold bg-cream text-taupe border border-blush-200 cursor-pointer transition">
+                  Guest (Walimah Only)
+                </button>
+              </div>
+
+              <div id="table-pass-banner" class="mb-4 px-4 py-2.5 rounded-2xl bg-champagne-100 border border-champagne-400/50 flex items-center justify-between text-xs">
+                <div>
+                  <span class="text-[10px] uppercase tracking-wider text-champagne-600 font-bold block">Assigned Table Pass</span>
+                  <strong id="card-table-label" class="text-espresso">Meja 04 — Keluarga Pengantin</strong>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-white text-[10px] font-bold text-espresso border border-champagne-200">24h Reveal</span>
+              </div>
+
+              <!-- Card Internal Tabs -->
+              <div class="grid grid-cols-5 gap-1 p-1 rounded-2xl bg-cream border border-blush-200/70 mb-4 text-[10px] font-bold">
+                <button onclick="switchCardTab('itinerary')" data-ctab="itinerary" class="ctab-btn py-2 rounded-xl bg-white text-espresso shadow-sm cursor-pointer">Schedule</button>
+                <button onclick="switchCardTab('location')" data-ctab="location" class="ctab-btn py-2 rounded-xl text-taupe hover:text-espresso cursor-pointer">Location</button>
+                <button onclick="switchCardTab('rsvp')" data-ctab="rsvp" class="ctab-btn py-2 rounded-xl text-taupe hover:text-espresso cursor-pointer">RSVP</button>
+                <button onclick="switchCardTab('salam')" data-ctab="salam" class="ctab-btn py-2 rounded-xl text-taupe hover:text-espresso cursor-pointer">Salam Kaut</button>
+                <button onclick="switchCardTab('album')" data-ctab="album" class="ctab-btn py-2 rounded-xl text-taupe hover:text-espresso cursor-pointer">Photos</button>
+              </div>
+
+              <!-- TAB 1: Itinerary -->
+              <div id="ctab-panel-itinerary" class="ctab-panel space-y-3">
+                <div id="session-morning" class="p-3.5 rounded-2xl bg-blush-50 border border-blush-200/80">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-champagne-600">Morning Session</span>
+                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white text-espresso">VIP / Family</span>
+                  </div>
+                  <h4 id="card-morning-title" class="font-editorial text-xl font-semibold text-espresso mt-1">Akad Nikah &amp; Doa Selamat</h4>
+                  <p id="card-morning-note" class="text-xs text-taupe mt-0.5">09:30 AM &bull; Main Prayer Hall (Modest attire preferred)</p>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-sage-50 border border-sage-200">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-sage-700">Main Reception</span>
+                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white text-espresso">All Guests</span>
+                  </div>
+                  <h4 id="card-evening-title" class="font-editorial text-xl font-semibold text-espresso mt-1">Walimatulurus &amp; Bersanding</h4>
+                  <p id="card-evening-note" class="text-xs text-taupe mt-0.5">12:00 PM – 4:00 PM &bull; 100% Halal Buffet &amp; Berkat</p>
+                </div>
+              </div>
+
+              <!-- TAB 2: Location & SG Logistics -->
+              <div id="ctab-panel-location" class="ctab-panel hidden space-y-3">
+                <div class="flex gap-1.5">
+                  <button onclick="setVenuePreset('masjid')" id="vpreset-masjid" class="flex-1 py-1.5 rounded-xl bg-espresso text-white text-[11px] font-semibold cursor-pointer">Masjid / Hall</button>
+                  <button onclick="setVenuePreset('voiddeck')" id="vpreset-voiddeck" class="flex-1 py-1.5 rounded-xl bg-cream text-taupe text-[11px] font-semibold cursor-pointer">HDB Void Deck</button>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-white border border-blush-200 space-y-2">
+                  <h4 id="venue-title" class="font-editorial text-xl font-semibold text-espresso">Masjid Sultan Auditorium / Singapore</h4>
+                  <p id="venue-address" class="text-xs text-taupe">3 Muscat Street, Singapore 198833</p>
+                  <div class="text-[11px] space-y-1.5 pt-2 border-t border-blush-100 text-espresso">
+                    <p><strong>Drop-Off Pin:</strong> <span id="venue-dropoff">Sheltered Lobby via North Bridge Rd</span></p>
+                    <p><strong>Nearest MRT:</strong> <span id="venue-mrt">Bugis MRT (Exit B) — 6 min walk</span></p>
+                    <p><strong>Parking Info:</strong> <span id="venue-parking">Multi-storey carpark at Kampong Glam (coupon available at reception)</span></p>
+                  </div>
+                  <!-- One-Tap Grab / Maps Deep Links -->
+                  <div class="grid grid-cols-2 gap-2 pt-1">
+                    <button onclick="openGrabToVenue()" class="py-2.5 px-3 rounded-xl bg-sage-500 text-white text-xs font-semibold hover:bg-sage-700 transition cursor-pointer">
+                      Book Grab to Pin
+                    </button>
+                    <button onclick="openGoogleMapsVenue()" class="py-2.5 px-3 rounded-xl bg-cream text-espresso text-xs font-semibold hover:bg-champagne-100 transition cursor-pointer">
+                      Google Maps Pin
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TAB 3: RSVP -->
+              <div id="ctab-panel-rsvp" class="ctab-panel hidden space-y-3">
+                <form onsubmit="submitCardRsvp(event)" class="space-y-2.5">
+                  <div>
+                    <label class="text-[10px] font-bold uppercase text-taupe block mb-1">Your Name</label>
+                    <input id="rsvp-name" type="text" required placeholder="e.g. Nisa Rahman" class="w-full px-3 py-2 rounded-xl border border-blush-200 bg-cream text-xs text-espresso focus:outline-none focus:border-espresso" />
+                  </div>
+                  <div class="grid grid-cols-2 gap-2">
+                    <div>
+                      <label class="text-[10px] font-bold uppercase text-taupe block mb-1">Attendance</label>
+                      <select id="rsvp-status" class="w-full px-3 py-2 rounded-xl border border-blush-200 bg-cream text-xs text-espresso">
+                        <option value="ATTENDING">Hadir (Attending)</option>
+                        <option value="DECLINED">Maaf (Unable)</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="text-[10px] font-bold uppercase text-taupe block mb-1">Total Pax</label>
+                      <input id="rsvp-pax" type="number" min="1" max="10" value="2" class="w-full px-3 py-2 rounded-xl border border-blush-200 bg-cream text-xs text-espresso" />
+                    </div>
+                  </div>
+                  <label class="flex items-center gap-2 text-xs text-espresso bg-cream px-3 py-2 rounded-xl border border-blush-200 cursor-pointer">
+                    <input id="rsvp-driving" type="checkbox" class="rounded" />
+                    Driving (Need carpark info / coupon)
+                  </label>
+                  <div>
+                    <label class="text-[10px] font-bold uppercase text-taupe block mb-1">Doa / Wish for Couple</label>
+                    <input id="rsvp-wish" type="text" placeholder="Barakallahu lakuma, semoga bahagia..." class="w-full px-3 py-2 rounded-xl border border-blush-200 bg-cream text-xs text-espresso" />
+                  </div>
+                  <button type="submit" class="w-full py-2.5 rounded-xl bg-espresso text-white text-xs font-bold hover:bg-burgundy-800 transition cursor-pointer">
+                    Confirm RSVP &amp; Sync to Dashboard
+                  </button>
+                </form>
+
+                <!-- Guestbook Wishes Preview -->
+                <div class="pt-2 border-t border-blush-100">
+                  <p class="text-[10px] font-bold uppercase tracking-wider text-taupe mb-2">Recent Doa &amp; Wishes</p>
+                  <div id="wishes-list" class="space-y-1.5 max-h-28 overflow-y-auto no-scrollbar"></div>
+                </div>
+              </div>
+
+              <!-- TAB 4: Salam Kaut PayNow -->
+              <div id="ctab-panel-salam" class="ctab-panel hidden text-center space-y-3">
+                <div class="p-4 rounded-2xl bg-blush-50 border border-blush-200">
+                  <p class="text-[10px] font-bold uppercase tracking-wider text-champagne-600">Digital Salam Kaut</p>
+                  <h4 class="font-editorial text-2xl font-semibold text-espresso mt-0.5">PayNow QR Transfer</h4>
+                  <div class="w-32 h-32 mx-auto my-3 rounded-2xl bg-white p-2 border border-blush-200 flex items-center justify-center">
+                    <svg viewBox="0 0 100 100" class="w-full h-full text-espresso" fill="currentColor" aria-label="PayNow QR Placeholder">
+                      <rect x="4" y="4" width="28" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="6"/>
+                      <rect x="12" y="12" width="12" height="12" rx="2"/>
+                      <rect x="68" y="4" width="28" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="6"/>
+                      <rect x="76" y="12" width="12" height="12" rx="2"/>
+                      <rect x="4" y="68" width="28" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="6"/>
+                      <rect x="12" y="76" width="12" height="12" rx="2"/>
+                      <rect x="42" y="42" width="16" height="16" rx="3" fill="#9F7E4F"/>
+                      <rect x="40" y="10" width="8" height="8"/><rect x="52" y="18" width="8" height="8"/>
+                      <rect x="12" y="44" width="10" height="8"/><rect x="72" y="44" width="10" height="10"/>
+                      <rect x="42" y="68" width="10" height="10"/><rect x="68" y="72" width="12" height="12"/>
+                      <rect x="84" y="84" width="10" height="10"/>
+                    </svg>
+                  </div>
+                  <p class="text-xs font-semibold text-espresso">PayNow: <span id="card-paynow-number">9123 4567</span></p>
+                  <p class="text-[11px] text-taupe mt-0.5">Ref: <span id="card-paynow-ref" class="font-mono text-espresso">Salam Kaut - Guest</span></p>
+                  <button onclick="copyPayNowRef()" class="mt-3 px-4 py-2 rounded-xl bg-espresso text-white text-xs font-semibold hover:bg-burgundy-800 transition cursor-pointer">
+                    Copy Reference &amp; PayNow #
+                  </button>
+                </div>
+              </div>
+
+              <!-- TAB 5: Live Wedding Album -->
+              <div id="ctab-panel-album" class="ctab-panel hidden space-y-3">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <h4 class="font-editorial text-2xl font-semibold text-espresso">Live Wedding Album</h4>
+                    <p class="text-xs text-taupe">Full-resolution uploads &bull; No app needed</p>
+                  </div>
+                  <input type="file" id="guest-photo-input" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)" />
+                  <button onclick="document.getElementById('guest-photo-input').click()" class="px-3 py-2 rounded-xl bg-blush-200 text-espresso text-xs font-bold hover:bg-blush-300 transition cursor-pointer">
+                    + Drop Photo
+                  </button>
+                </div>
+                <div id="guest-photo-grid" class="grid grid-cols-3 gap-2">
+                  <div class="aspect-square rounded-2xl bg-blush-100 border border-blush-200 flex items-center justify-center text-[10px] font-semibold text-taupe p-2 text-center">Akad Nikah Moment</div>
+                  <div class="aspect-square rounded-2xl bg-sage-100 border border-sage-200 flex items-center justify-center text-[10px] font-semibold text-taupe p-2 text-center">Family Portrait</div>
+                  <div class="aspect-square rounded-2xl bg-champagne-100 border border-champagne-200 flex items-center justify-center text-[10px] font-semibold text-taupe p-2 text-center">Bersanding Pelamin</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Closed Embossed Floral Gatefold Flaps -->
+            <div onclick="openEnvelope()" class="gatefold-flaps" role="button" aria-label="Tap to open wedding invitation envelope">
+              <!-- Left Flap -->
+              <div class="gatefold-flap gatefold-flap-left">
+                <svg class="w-full h-full opacity-90" viewBox="0 0 220 540" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor">
+                  <path d="M10 120 C70 90, 120 150, 90 210 C60 270, 20 230, 40 170" stroke-width="2.5"/>
+                  <circle cx="88" cy="145" r="24" stroke-width="2"/>
+                  <circle cx="88" cy="145" r="9" fill="currentColor"/>
+                  <path d="M88 108 C100 120, 100 135, 88 145 M88 182 C76 170, 76 155, 88 145" stroke-width="2"/>
+                  <path d="M30 340 C95 300, 145 360, 115 430 C85 495, 35 460, 50 390" stroke-width="2.5"/>
+                  <circle cx="105" cy="378" r="28" stroke-width="2"/>
+                  <circle cx="105" cy="378" r="10" fill="currentColor"/>
+                  <path d="M16 40 C60 70, 75 110, 82 125 M20 260 C60 290, 85 330, 95 352" stroke-width="1.8"/>
+                </svg>
+              </div>
+              <!-- Right Flap -->
+              <div class="gatefold-flap gatefold-flap-right">
+                <svg class="w-full h-full opacity-90" viewBox="0 0 220 540" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor">
+                  <path d="M210 120 C150 90, 100 150, 130 210 C160 270, 200 230, 180 170" stroke-width="2.5"/>
+                  <circle cx="132" cy="145" r="24" stroke-width="2"/>
+                  <circle cx="132" cy="145" r="9" fill="currentColor"/>
+                  <path d="M132 108 C120 120, 120 135, 132 145 M132 182 C144 170, 144 155, 132 145" stroke-width="2"/>
+                  <path d="M190 340 C125 300, 75 360, 105 430 C135 495, 185 460, 170 390" stroke-width="2.5"/>
+                  <circle cx="115" cy="378" r="28" stroke-width="2"/>
+                  <circle cx="115" cy="378" r="10" fill="currentColor"/>
+                  <path d="M204 40 C160 70, 145 110, 138 125 M200 260 C160 290, 135 330, 125 352" stroke-width="1.8"/>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Central Wax Seal -->
+            <button onclick="openEnvelope()" class="seam-seal w-20 h-20 rounded-full bg-champagne-100 border-2 border-champagne-400 shadow-2xl flex flex-col items-center justify-center text-espresso hover:scale-105 cursor-pointer">
+              <span id="envelope-monogram" class="font-editorial text-2xl font-bold leading-none">A&amp;A</span>
+              <span class="text-[8px] uppercase tracking-widest text-champagne-600 font-bold mt-0.5">Open</span>
+            </button>
+
+            <!-- Tap Envelope Hint (Disappears completely on open) -->
+            <button onclick="openEnvelope()" class="tap-hint-badge px-4 py-2 rounded-full bg-white/95 text-espresso text-xs font-semibold shadow-lg border border-champagne-200 cursor-pointer">
+              Tap Envelope to Unfold ✨
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Self-Service Builder / Customer Customizer Dashboard -->
+  <section id="customizer" class="py-16 max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-10">
+      <span class="text-xs font-bold uppercase tracking-widest text-champagne-600">Self-Service Builder</span>
+      <h2 class="font-editorial text-3xl sm:text-5xl font-semibold text-espresso mt-1">Customize Your Entire E-Card</h2>
+      <p class="text-sm text-taupe mt-2">Choose your unique URL slug, protect it with a 4-digit PIN, preview instantly, and publish when ready.</p>
+    </div>
+
+    <div class="bg-white rounded-3xl border border-blush-200 p-6 sm:p-8 shadow-sm">
+      <!-- SaaS Multi-Tenant Account & Status Bar -->
+      <div class="mb-6 p-4 rounded-2xl bg-blush-50 border border-blush-200 grid sm:grid-cols-3 gap-4 items-end">
+        <div>
+          <label class="text-[11px] font-bold uppercase text-taupe block mb-1">Unique Wedding URL Slug</label>
+          <div class="flex items-center rounded-xl border border-blush-200 bg-white overflow-hidden">
+            <span class="px-2.5 py-2 text-[11px] font-mono text-taupe bg-cream border-r border-blush-100">?card=</span>
+            <input id="cust-slug" type="text" placeholder="ali-siti" oninput="sanitizeSlugInput(this)" class="w-full px-2.5 py-2 text-xs font-mono text-espresso focus:outline-none" />
+          </div>
+        </div>
+        <div>
+          <label class="text-[11px] font-bold uppercase text-taupe block mb-1">4-Digit Owner PIN</label>
+          <input id="cust-pin" type="password" inputmode="numeric" maxlength="4" placeholder="e.g. 2407" class="w-full px-3.5 py-2 rounded-xl border border-blush-200 bg-white text-xs font-mono tracking-widest text-espresso focus:outline-none focus:border-espresso" />
+        </div>
+        <div class="flex items-center justify-between sm:justify-end gap-2">
+          <span id="saas-status-badge" class="px-3 py-1.5 rounded-full text-[11px] font-bold bg-champagne-100 text-champagne-600 border border-champagne-200">
+            Status: Draft
+          </span>
+          <button onclick="loadWeddingForEdit()" type="button" class="px-3 py-1.5 rounded-full bg-white border border-blush-200 text-[11px] font-semibold text-espresso hover:bg-cream cursor-pointer">
+            Load Existing
+          </button>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- Couple & Parents -->
+        <div class="space-y-4">
+          <h3 class="font-editorial text-2xl font-semibold text-espresso border-b border-blush-100 pb-2">Couple &amp; Event</h3>
+          <div>
+            <label class="text-[11px] font-bold uppercase text-taupe block mb-1">Couple Display Names</label>
+            <input id="cust-couple" type="text" value="Aisyah & Amirul" oninput="applyCustomizerToSite(false)" class="w-full px-3.5 py-2.5 rounded-xl border border-blush-200 bg-cream text-sm text-espresso" />
+          </div>
+          <div>
+            <label class="text-[11px] font-bold uppercase text-taupe block mb-1">Parents Line</label>
+            <input id="cust-parents" type="text" value="Together with En. Rahman & Pn. Faridah & En. Kassim & Pn. Zainab" oninput="applyCustomizerToSite(false)" class="w-full px-3.5 py-2.5 rounded-xl border border-blush-200 bg-cream text-sm text-espresso" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="text-[11px] font-bold uppercase text-taupe block mb-1">Wedding Date</label>
+              <input id="cust-date" type="text" value="Saturday, 24 Oct 2026" oninput="applyCustomizerToSite(false)" class="w-full px-3.5 py-2.5 rounded-xl border border-blush-200 bg-cream text-sm text-espresso" />
+            </div>
+            <div>
+              <label class="text-[11px] font-bold uppercase text-taupe block mb-1">PayNow Mobile / UEN</label>
+              <input id="cust-paynow" type="text" value="9123 4567" oninput="applyCustomizerToSite(false)" class="w-full px-3.5 py-2.5 rounded-xl border border-blush-200 bg-cream text-sm text-espresso" />
+            </div>
+          </div>
+          <label class="flex items-center gap-3 p-3 rounded-2xl bg-blush-50 border border-blush-200 cursor-pointer">
+            <input id="cust-table-enabled" type="checkbox" checked onchange="toggleTableFeature(this.checked); applyCustomizerToSite(false);" class="w-4 h-4 rounded" />
+            <span class="text-xs font-semibold text-espresso">Enable Assigned Table Numbers (Uncheck for Open / Free Seating)</span>
+          </label>
+        </div>
+
+        <!-- Venue & Itinerary -->
+        <div class="space-y-4">
+          <h3 class="font-editorial text-2xl font-semibold text-espresso border-b border-blush-100 pb-2">Venue &amp; Itinerary</h3>
+          <div>
+            <label class="text-[11px] font-bold uppercase text-taupe block mb-1">Venue Title</label>
+            <input id="cust-venue-title" type="text" value="Masjid Sultan Auditorium / Singapore" oninput="applyCustomizerToSite(false)" class="w-full px-3.5 py-2.5 rounded-xl border border-blush-200 bg-cream text-sm text-espresso" />
+          </div>
+          <div>
+            <label class="text-[11px] font-bold uppercase text-taupe block mb-1">Venue Address</label>
+            <input id="cust-venue-addr" type="text" value="3 Muscat Street, Singapore 198833" oninput="applyCustomizerToSite(false)" class="w-full px-3.5 py-2.5 rounded-xl border border-blush-200 bg-cream text-sm text-espresso" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="text-[11px] font-bold uppercase text-taupe block mb-1">Drop-Off Pin Note</label>
+              <input id="cust-venue-dropoff" type="text" value="Sheltered Lobby via North Bridge Rd" oninput="applyCustomizerToSite(false)" class="w-full px-3.5 py-2.5 rounded-xl border border-blush-200 bg-cream text-xs text-espresso" />
+            </div>
+            <div>
+              <label class="text-[11px] font-bold uppercase text-taupe block mb-1">Nearest MRT Exit</label>
+              <input id="cust-venue-mrt" type="text" value="Bugis MRT (Exit B) — 6 min walk" oninput="applyCustomizerToSite(false)" class="w-full px-3.5 py-2.5 rounded-xl border border-blush-200 bg-cream text-xs text-espresso" />
+            </div>
+          </div>
+          <div>
+            <label class="text-[11px] font-bold uppercase text-taupe block mb-1">Parking / Coupon Info</label>
+            <input id="cust-venue-parking" type="text" value="Multi-storey carpark at Kampong Glam (coupon available at reception)" oninput="applyCustomizerToSite(false)" class="w-full px-3.5 py-2.5 rounded-xl border border-blush-200 bg-cream text-xs text-espresso" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="text-[11px] font-bold uppercase text-taupe block mb-1">Morning Title</label>
+              <input id="cust-morning-title" type="text" value="Akad Nikah & Doa Selamat" oninput="applyCustomizerToSite(false)" class="w-full px-3 py-2 rounded-xl border border-blush-200 bg-cream text-xs text-espresso" />
+            </div>
+            <div>
+              <label class="text-[11px] font-bold uppercase text-taupe block mb-1">Morning Time &amp; Note</label>
+              <input id="cust-morning-note" type="text" value="09:30 AM • Main Prayer Hall" oninput="applyCustomizerToSite(false)" class="w-full px-3 py-2 rounded-xl border border-blush-200 bg-cream text-xs text-espresso" />
+            </div>
+            <div>
+              <label class="text-[11px] font-bold uppercase text-taupe block mb-1">Reception Title</label>
+              <input id="cust-evening-title" type="text" value="Walimatulurus & Bersanding" oninput="applyCustomizerToSite(false)" class="w-full px-3 py-2 rounded-xl border border-blush-200 bg-cream text-xs text-espresso" />
+            </div>
+            <div>
+              <label class="text-[11px] font-bold uppercase text-taupe block mb-1">Reception Time &amp; Note</label>
+              <input id="cust-evening-note" type="text" value="12:00 PM – 4:00 PM • 100% Halal Buffet" oninput="applyCustomizerToSite(false)" class="w-full px-3 py-2 rounded-xl border border-blush-200 bg-cream text-xs text-espresso" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-5 border-t border-blush-100 flex flex-wrap items-center justify-between gap-3">
+        <p id="save-sync-note" class="text-xs text-taupe">Enter a URL slug &amp; 4-digit PIN, then click <strong>Save Draft</strong> to sync to Firestore.</p>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="saveDraftToFirestore()" type="button" class="px-6 py-3 rounded-full bg-espresso text-white text-xs font-bold hover:bg-burgundy-800 transition cursor-pointer">
+            Save Draft
+          </button>
+          <button onclick="publishAndUnlock()" id="btn-publish-unlock" type="button" class="px-6 py-3 rounded-full bg-champagne-600 text-white text-xs font-bold hover:bg-champagne-400 transition cursor-pointer shadow-md">
+            Publish &amp; Unlock ✨
+          </button>
+          <a href="#showcase" class="px-5 py-3 rounded-full bg-cream border border-blush-200 text-espresso text-xs font-semibold hover:bg-blush-100 transition">
+            Live Preview &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Guest List Monitoring Dashboard & Option 1 ($0 API) WhatsApp CRM -->
+  <section id="dashboard" class="py-16 bg-blush-50/60 border-y border-blush-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 relative">
+      <!-- Locked Overlay shown when status !== 'paid' and in builder mode with a slug -->
+      <div id="crm-locked-banner" class="hidden mb-6 p-4 rounded-2xl bg-champagne-100 border border-champagne-400 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="text-xs text-espresso">
+          <strong class="block text-sm font-editorial">Guest CRM &amp; Shareable WhatsApp Links Locked (Draft Mode)</strong>
+          Complete your one-time payment to unlock unlimited shareable links, remove the preview ribbon, and activate live RSVP syncing.
+        </div>
+        <button onclick="publishAndUnlock()" class="px-5 py-2.5 rounded-full bg-espresso text-white text-xs font-bold hover:bg-burgundy-800 transition cursor-pointer shrink-0">
+          Publish &amp; Unlock Now
+        </button>
+      </div>
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-champagne-600">Option 1 &bull; $0 Meta API Fees</span>
+          <h2 class="font-editorial text-3xl sm:text-5xl font-semibold text-espresso mt-1">Guest List &amp; WhatsApp CRM</h2>
+          <p class="text-sm text-taupe mt-1">Generate personalized guest links and send invites directly from your own WhatsApp app.</p>
+        </div>
+        <button onclick="exportGuestsCsv()" class="self-start md:self-auto px-4 py-2.5 rounded-full bg-white border border-blush-200 text-xs font-bold text-espresso hover:bg-sage-50 transition cursor-pointer">
+          Export Guest List CSV
+        </button>
+      </div>
+
+      <!-- Live Base URL Field -->
+      <div class="bg-white rounded-2xl border border-blush-200 p-4 mb-6 flex flex-col sm:flex-row sm:items-center gap-3">
+        <label for="crm-base-url" class="text-xs font-bold text-espresso shrink-0">Live Website URL:</label>
+        <input id="crm-base-url" type="url" placeholder="https://ikatan.sg/" onchange="saveBaseUrl()" class="flex-1 px-3 py-2 rounded-xl border border-blush-200 bg-cream text-xs text-espresso font-mono" />
+        <span class="text-[11px] text-taupe">Auto-detected from your live domain</span>
+      </div>
+
+      <!-- KPI Summary Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 mb-6">
+        <div class="bg-white rounded-2xl p-4 border border-blush-200">
+          <p class="text-[10px] font-bold uppercase text-taupe">Total Invited</p>
+          <p id="kpi-total" class="font-editorial text-3xl font-bold text-espresso mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-sage-200">
+          <p class="text-[10px] font-bold uppercase text-sage-700">Confirmed Pax</p>
+          <p id="kpi-pax" class="font-editorial text-3xl font-bold text-sage-700 mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-champagne-200">
+          <p class="text-[10px] font-bold uppercase text-champagne-600">Pending RSVP</p>
+          <p id="kpi-pending" class="font-editorial text-3xl font-bold text-champagne-600 mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-blush-200">
+          <p class="text-[10px] font-bold uppercase text-taupe">Parking Needed</p>
+          <p id="kpi-parking" class="font-editorial text-3xl font-bold text-espresso mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-blush-200 col-span-2 lg:col-span-1">
+          <p class="text-[10px] font-bold uppercase text-taupe">WA Sent</p>
+          <p id="kpi-sent" class="font-editorial text-3xl font-bold text-espresso mt-1">0</p>
+        </div>
+      </div>
+
+      <!-- Add New Guest Form -->
+      <form onsubmit="addCrmGuest(event)" class="bg-white rounded-3xl border border-blush-200 p-4 sm:p-5 mb-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
+        <div>
+          <label class="text-[10px] font-bold uppercase text-taupe block mb-1">Guest Name</label>
+          <input id="crm-name" type="text" required placeholder="e.g. Nisa Rahman" class="w-full px-3 py-2 rounded-xl border border-blush-200 bg-cream text-xs text-espresso" />
+        </div>
+        <div>
+          <label class="text-[10px] font-bold uppercase text-taupe block mb-1">Singapore Mobile (+65)</label>
+          <input id="crm-phone" type="tel" required placeholder="91234567" class="w-full px-3 py-2 rounded-xl border border-blush-200 bg-cream text-xs text-espresso" />
+        </div>
+        <div>
+          <label class="text-[10px] font-bold uppercase text-taupe block mb-1">Smart Tier</label>
+          <select id="crm-tier" class="w-full px-3 py-2 rounded-xl border border-blush-200 bg-cream text-xs text-espresso">
+            <option value="vip">VIP Family (Akad + Walimah)</option>
+            <option value="colleague">Guest (Walimah Only)</option>
+          </select>
+        </div>
+        <div id="crm-table-input-wrap">
+          <label class="text-[10px] font-bold uppercase text-taupe block mb-1">Table #</label>
+          <input id="crm-table" type="text" placeholder="Meja 05" class="w-full px-3 py-2 rounded-xl border border-blush-200 bg-cream text-xs text-espresso" />
+        </div>
+        <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-espresso text-white text-xs font-bold hover:bg-burgundy-800 transition cursor-pointer">
+          + Generate Link
+        </button>
+      </form>
+
+      <!-- Search & Filter Pills -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="setCrmFilter('ALL')" data-filter="ALL" class="filter-pill px-3 py-1.5 rounded-full text-[11px] font-bold bg-espresso text-white cursor-pointer">All</button>
+          <button onclick="setCrmFilter('ATTENDING')" data-filter="ATTENDING" class="filter-pill px-3 py-1.5 rounded-full text-[11px] font-bold bg-white text-taupe border border-blush-200 cursor-pointer">Attending</button>
+          <button onclick="setCrmFilter('PENDING')" data-filter="PENDING" class="filter-pill px-3 py-1.5 rounded-full text-[11px] font-bold bg-white text-taupe border border-blush-200 cursor-pointer">Pending</button>
+          <button onclick="setCrmFilter('DECLINED')" data-filter="DECLINED" class="filter-pill px-3 py-1.5 rounded-full text-[11px] font-bold bg-white text-taupe border border-blush-200 cursor-pointer">Declined</button>
+          <button onclick="setCrmFilter('VIP')" data-filter="VIP" class="filter-pill px-3 py-1.5 rounded-full text-[11px] font-bold bg-white text-taupe border border-blush-200 cursor-pointer">VIP Family</button>
+          <button onclick="setCrmFilter('PARKING')" data-filter="PARKING" class="filter-pill px-3 py-1.5 rounded-full text-[11px] font-bold bg-white text-taupe border border-blush-200 cursor-pointer">Driving</button>
+        </div>
+        <input id="crm-search" type="search" oninput="renderCrmTable()" placeholder="Search guest, phone, table..." class="px-3.5 py-2 rounded-full border border-blush-200 bg-white text-xs text-espresso w-full sm:w-64" />
+      </div>
+
+      <!-- CRM Table -->
+      <div class="bg-white rounded-3xl border border-blush-200 overflow-x-auto shadow-sm">
+        <table class="w-full text-left text-xs min-w-[720px]">
+          <thead class="bg-cream text-[10px] uppercase tracking-wider text-taupe border-b border-blush-200">
+            <tr>
+              <th class="px-4 py-3 font-bold">Guest</th>
+              <th class="px-4 py-3 font-bold">Tier</th>
+              <th class="px-4 py-3 font-bold table-col-header">Table</th>
+              <th class="px-4 py-3 font-bold">RSVP</th>
+              <th class="px-4 py-3 font-bold">Pax</th>
+              <th class="px-4 py-3 font-bold">WhatsApp Actions ($0)</th>
+              <th class="px-4 py-3 font-bold text-right">Remove</th>
+            </tr>
+          </thead>
+          <tbody id="crm-table-body" class="divide-y divide-blush-100"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Packages -->
+  <section id="pricing" class="py-16 max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-10">
+      <span class="text-xs font-bold uppercase tracking-widest text-champagne-600">Transparent SGD Pricing</span>
+      <h2 class="font-editorial text-3xl sm:text-5xl font-semibold text-espresso mt-1">Packages Built for Singapore Couples</h2>
+      <p class="text-sm text-taupe mt-2">One-time payment per wedding. No hidden API markups or subscription traps.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-white rounded-3xl border border-blush-200 p-6 flex flex-col">
+        <h3 class="font-editorial text-2xl font-semibold text-espresso">Intimate Nikah</h3>
+        <div class="mt-2 font-editorial text-5xl font-bold text-espresso">S$59</div>
+        <p class="text-xs text-taupe mt-2 mb-5">Perfect for cozy Akad Nikah &amp; family gatherings.</p>
+        <ul class="space-y-2 text-xs text-espresso flex-1 mb-6">
+          <li>✓ Embossed 3D Gatefold Envelope</li>
+          <li>✓ 4-Language Switcher (EN/MS/ZH/TA)</li>
+          <li>✓ PayNow Salam Kaut QR</li>
+          <li>✓ Option 1 ($0) WhatsApp CRM (up to 100 guests)</li>
+        </ul>
+        <a href="?mode=build#customizer" class="w-full py-3 rounded-full bg-cream border border-blush-200 text-center text-xs font-bold text-espresso hover:bg-blush-100 transition">Start Designing</a>
+      </div>
+
+      <div class="bg-espresso text-white rounded-3xl border border-champagne-400 p-6 flex flex-col shadow-xl relative">
+        <span class="absolute -top-3 left-6 px-3 py-1 rounded-full bg-champagne-400 text-espresso text-[10px] font-bold uppercase">Most Popular</span>
+        <h3 class="font-editorial text-2xl font-semibold">Grand Walimah</h3>
+        <div class="mt-2 font-editorial text-5xl font-bold">S$89</div>
+        <p class="text-xs text-blush-100 mt-2 mb-5">Full Singapore guest concierge for large receptions.</p>
+        <ul class="space-y-2 text-xs text-blush-50 flex-1 mb-6">
+          <li>✓ Everything in Intimate Nikah</li>
+          <li>✓ Unlimited Guests &amp; Smart Tier Routing</li>
+          <li>✓ Optional Assigned Table Number Passes</li>
+          <li>✓ Live Photo Drop Album &amp; CSV Export</li>
+        </ul>
+        <a href="?mode=build#customizer" class="w-full py-3 rounded-full bg-champagne-400 text-espresso text-center text-xs font-bold hover:bg-champagne-200 transition">Create Grand Walimah</a>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-blush-200 p-6 flex flex-col">
+        <h3 class="font-editorial text-2xl font-semibold text-espresso">Heritage Keepsake</h3>
+        <div class="mt-2 font-editorial text-5xl font-bold text-espresso">S$149</div>
+        <p class="text-xs text-taupe mt-2 mb-5">Digital convenience plus physical heirloom for parents.</p>
+        <ul class="space-y-2 text-xs text-espresso flex-1 mb-6">
+          <li>✓ Everything in Grand Walimah</li>
+          <li>✓ Hardcover Printed Doa &amp; Photo Guestbook</li>
+          <li>✓ Custom Monogram &amp; Shophouse Artwork</li>
+          <li>✓ Priority WhatsApp Setup Concierge</li>
+        </ul>
+        <a href="?mode=build#customizer" class="w-full py-3 rounded-full bg-cream border border-blush-200 text-center text-xs font-bold text-espresso hover:bg-blush-100 transition">Reserve Keepsake</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Accordion -->
+  <section id="faq" class="py-16 bg-white border-t border-blush-200/70">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-espresso text-center mb-8">Frequently Asked Questions</h2>
+      <div class="space-y-3">
+        <details class="group rounded-2xl border border-blush-200 bg-cream p-4">
+          <summary class="font-semibold text-sm text-espresso cursor-pointer list-none flex justify-between items-center">
+            Do guests need to download an app to open the e-card?
+            <span class="text-champagne-600">+</span>
+          </summary>
+          <p class="text-xs text-taupe mt-2 leading-relaxed">No. The embossed gatefold invitation opens directly inside WhatsApp's browser or Safari/Chrome on any phone—ideal for Makcik, Pakcik, and elderly relatives.</p>
+        </details>
+        <details class="group rounded-2xl border border-blush-200 bg-cream p-4">
+          <summary class="font-semibold text-sm text-espresso cursor-pointer list-none flex justify-between items-center">
+            Why does the personal WhatsApp CRM cost $0 in API fees?
+            <span class="text-champagne-600">+</span>
+          </summary>
+          <p class="text-xs text-taupe mt-2 leading-relaxed">Clicking "Send Invite" opens your own personal WhatsApp app with the guest's personalized message and unique smart link pre-filled via <code>wa.me</code>. No Meta business template charges apply.</p>
+        </details>
+        <details class="group rounded-2xl border border-blush-200 bg-cream p-4">
+          <summary class="font-semibold text-sm text-espresso cursor-pointer list-none flex justify-between items-center">
+            Can I host an open-seating HDB Void Deck wedding without table numbers?
+            <span class="text-champagne-600">+</span>
+          </summary>
+          <p class="text-xs text-taupe mt-2 leading-relaxed">Yes. Simply uncheck "Enable Assigned Table Numbers" in the Builder above—both the e-card pass and the WhatsApp CRM will automatically switch to Open / Free Seating mode.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="site-footer" class="py-10 bg-cream border-t border-blush-200 text-center text-xs text-taupe">
+    <p class="font-editorial text-xl font-semibold text-espresso">Ikatan<span class="text-champagne-600">.sg</span></p>
+    <p class="mt-1">Handcrafted for Singapore Muslim Weddings &bull; Powered by Firebase Firestore</p>
+  </footer>
+
+  <!-- Main Multi-Tenant SaaS Script (Firebase Firestore v10+ Modular CDN) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      addDoc,
+      collection,
+      getDocs,
+      query,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // =========================================================================
+    // CONFIGURATION — Paste your Firebase Project & Stripe/HitPay Payment Link
+    // =========================================================================
+    const FIREBASE_CONFIG = {
+    apiKey: "AIzaSyD80c5jrHdw1xjMtW8ygitJ6-Pk0cgLClg",
+  authDomain: "ikatan-sg.firebaseapp.com",
+  projectId: "ikatan-sg",
+  storageBucket: "ikatan-sg.firebasestorage.app",
+  messagingSenderId: "307979725637",
+  appId: "1:307979725637:web:31b86e5b61559dccc26c2c",
+  measurementId: "G-1RZDVHMNH3"
+};
+
+
+    const PAYMENT_LINK_URL = "YOUR_STRIPE_OR_HITPAY_LINK";
+    // =========================================================================
+
+    // Initialize Firebase gracefully (falls back to local mode if placeholder keys are used)
+    let db = null;
+    const firebaseReady = FIREBASE_CONFIG.apiKey && !FIREBASE_CONFIG.apiKey.includes("YOUR_");
+    if (firebaseReady) {
+      try {
+        const app = initializeApp(FIREBASE_CONFIG);
+        db = getFirestore(app);
+      } catch (err) {
+        console.warn("Firebase init skipped:", err);
+      }
+    }
+
+    // App State
+    const STORAGE_KEY = 'ikatan_sg_state_v1';
+    let tableFeatureEnabled = true;
+    let currentFilter = 'ALL';
+    let activeGuestName = '';
+    let currentSlug = '';
+    let currentWeddingStatus = 'draft';
+    let currentTheme = 'burgundy';
+
+    const defaultGuests = [
+      { id: 'g1', name: 'Makcik Zainab & Family', phone: '91234567', tier: 'vip', table: 'Meja 01', status: 'ATTENDING', pax: 4, driving: true, sent: true },
+      { id: 'g2', name: 'Nisa Rahman', phone: '98765432', tier: 'colleague', table: 'Meja 08', status: 'PENDING', pax: 2, driving: false, sent: false },
+      { id: 'g3', name: 'Ustaz Hakim & Wife', phone: '81112233', tier: 'vip', table: 'Meja 02', status: 'ATTENDING', pax: 2, driving: true, sent: true },
+    ];
+
+    const defaultWishes = [
+      { name: 'Makcik Zainab', text: 'Barakallahu lakuma wa baraka alaikuma. Semoga kekal hingga ke Jannah.' },
+      { name: 'Farhan & Lisa', text: 'Congratulations Aisyah & Amirul! Wishing you a blessed Walimatulurus.' },
+    ];
+
+    let crmGuests = JSON.parse(localStorage.getItem(STORAGE_KEY + '_guests') || 'null') || defaultGuests;
+    let wishes = JSON.parse(localStorage.getItem(STORAGE_KEY + '_wishes') || 'null') || defaultWishes;
+
+    const langStrings = {
+      en: { bismillah: 'Bismillahirrahmanirrahim', greeting: 'Assalamualaikum & warm greetings' },
+      ms: { bismillah: 'Bismillahirrahmanirrahim', greeting: 'Assalamualaikum & selamat datang ke Walimatulurus kami' },
+      zh: { bismillah: 'Bismillahirrahmanirrahim', greeting: '诚挚邀请您出席我们的婚礼盛宴' },
+      ta: { bismillah: 'Bismillahirrahmanirrahim', greeting: 'எங்கள் திருமண வரவேற்புக்கு அன்புடன் அழைக்கிறோம்' },
+    };
+
+    const venuePresets = {
+      masjid: {
+        title: 'Masjid Sultan Auditorium / Singapore',
+        address: '3 Muscat Street, Singapore 198833',
+        dropoff: 'Sheltered Lobby via North Bridge Rd',
+        mrt: 'Bugis MRT (Exit B) — 6 min walk',
+        parking: 'Multi-storey carpark at Kampong Glam (coupon available at reception)',
+      },
+      voiddeck: {
+        title: 'Blk 406 HDB Void Deck / Tampines',
+        address: '406 Tampines Street 41, Singapore 520406',
+        dropoff: 'Sheltered Drop-off at Lobby B (nearest tentage)',
+        mrt: 'Tampines MRT (Exit A) — 5 min walk',
+        parking: 'MSCP Blk 406A (Levels 2–4, complimentary coupon note at desk)',
+      },
+    };
+
+    // Toast Utility
+    let toastTimer;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const txt = document.getElementById('toast-text');
+      if (!box || !txt) return;
+      txt.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 3500);
+    }
+
+    function sanitizeSlugInput(el) {
+      el.value = el.value.toLowerCase().replace(/[^a-z0-9-]/g, '-').replace(/-+/g, '-');
+    }
+
+    // Update UI badges & lock states based on status === 'paid' vs 'draft'
+    function applyStatusUI(status, isGuestMode = false) {
+      currentWeddingStatus = status || 'draft';
+      const isPaid = currentWeddingStatus === 'paid';
+
+      const ribbon = document.getElementById('preview-ribbon');
+      if (ribbon) {
+        if (isGuestMode && !isPaid) ribbon.classList.remove('hidden');
+        else ribbon.classList.add('hidden');
+      }
+
+      const statusBadge = document.getElementById('saas-status-badge');
+      if (statusBadge) {
+        statusBadge.textContent = isPaid ? 'Status: Paid & Unlocked ✓' : 'Status: Draft (Preview)';
+        statusBadge.className = isPaid
+          ? 'px-3 py-1.5 rounded-full text-[11px] font-bold bg-sage-100 text-sage-700 border border-sage-300'
+          : 'px-3 py-1.5 rounded-full text-[11px] font-bold bg-champagne-100 text-champagne-600 border border-champagne-200';
+      }
+
+      const lockedBanner = document.getElementById('crm-locked-banner');
+      if (lockedBanner) {
+        lockedBanner.classList.toggle('hidden', isPaid || !currentSlug);
+      }
+
+      const publishBtn = document.getElementById('btn-publish-unlock');
+      if (publishBtn) {
+        publishBtn.classList.toggle('hidden', isPaid);
+      }
+    }
+
+    // Envelope Open / Close & Themes
+    function openEnvelope() {
+      const scene = document.getElementById('gatefold-scene');
+      if (scene) scene.classList.add('is-open');
+    }
+    function closeEnvelope() {
+      const scene = document.getElementById('gatefold-scene');
+      if (scene) scene.classList.remove('is-open');
+    }
+    function setEnvelopeTheme(theme, silent = false) {
+      currentTheme = theme;
+      const scene = document.getElementById('gatefold-scene');
+      if (!scene) return;
+      scene.classList.remove('env-theme-burgundy', 'env-theme-blush', 'env-theme-sage', 'env-theme-champagne');
+      scene.classList.add(`env-theme-${theme}`);
+      document.querySelectorAll('.theme-pill').forEach(btn => {
+        const active = btn.dataset.themeBtn === theme;
+        btn.classList.toggle('bg-espresso', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-espresso', active);
+        btn.classList.toggle('bg-white', !active);
+        btn.classList.toggle('text-espresso', !active);
+      });
+      if (!silent) showToast(`Envelope finish set to ${theme.charAt(0).toUpperCase() + theme.slice(1)}.`);
+    }
+
+    // Card Languages, Persona & Tabs
+    function setCardLang(code) {
+      const str = langStrings[code] || langStrings.en;
+      document.getElementById('card-bismillah').textContent = str.bismillah;
+      document.getElementById('card-greeting').textContent = str.greeting;
+      document.querySelectorAll('.lang-btn').forEach(b => {
+        const active = b.dataset.lang === code;
+        b.className = `lang-btn px-2 py-1 rounded-full text-[10px] font-bold cursor-pointer ${active ? 'bg-espresso text-white' : 'bg-cream text-taupe hover:bg-blush-100'}`;
+      });
+    }
+
+    function setGuestPersona(tier) {
+      const isVip = tier === 'vip';
+      const morning = document.getElementById('session-morning');
+      if (morning) morning.classList.toggle('hidden', !isVip);
+      document.getElementById('persona-vip').className = `px-3 py-1 rounded-full text-[11px] font-semibold cursor-pointer transition ${isVip ? 'bg-sage-500 text-white' : 'bg-cream text-taupe border border-blush-200'}`;
+      document.getElementById('persona-colleague').className = `px-3 py-1 rounded-full text-[11px] font-semibold cursor-pointer transition ${!isVip ? 'bg-sage-500 text-white' : 'bg-cream text-taupe border border-blush-200'}`;
+    }
+
+    function switchCardTab(tab) {
+      document.querySelectorAll('.ctab-panel').forEach(p => p.classList.add('hidden'));
+      const panel = document.getElementById(`ctab-panel-${tab}`);
+      if (panel) panel.classList.remove('hidden');
+      document.querySelectorAll('.ctab-btn').forEach(b => {
+        const active = b.dataset.ctab === tab;
+        b.className = `ctab-btn py-2 rounded-xl cursor-pointer ${active ? 'bg-white text-espresso shadow-sm' : 'text-taupe hover:text-espresso'}`;
+      });
+    }
+
+    function setVenuePreset(key) {
+      const v = venuePresets[key] || venuePresets.masjid;
+      document.getElementById('venue-title').textContent = v.title;
+      document.getElementById('venue-address').textContent = v.address;
+      document.getElementById('venue-dropoff').textContent = v.dropoff;
+      document.getElementById('venue-mrt').textContent = v.mrt;
+      document.getElementById('venue-parking').textContent = v.parking;
+      document.getElementById('vpreset-masjid').className = `flex-1 py-1.5 rounded-xl text-[11px] font-semibold cursor-pointer ${key === 'masjid' ? 'bg-espresso text-white' : 'bg-cream text-taupe'}`;
+      document.getElementById('vpreset-voiddeck').className = `flex-1 py-1.5 rounded-xl text-[11px] font-semibold cursor-pointer ${key === 'voiddeck' ? 'bg-espresso text-white' : 'bg-cream text-taupe'}`;
+    }
+
+    // Real Maps & Grab Deep Links
+    function openGrabToVenue() {
+      const titleEl = document.getElementById('venue-title');
+      const addrEl = document.getElementById('venue-address');
+      const venueTitle = titleEl ? titleEl.textContent.trim() : 'Singapore Wedding Venue';
+      const venueAddress = addrEl ? addrEl.textContent.trim() : 'Singapore';
+      const q = encodeURIComponent(`${venueTitle} ${venueAddress}`.trim());
+      window.open(`https://www.google.com/maps/search/?api=1&query=${q}`, '_blank', 'noopener,noreferrer');
+      showToast(`Opening directions to ${venueTitle} (ready for Grab drop-off pin)!`);
+    }
+
+    function openGoogleMapsVenue() {
+      const titleEl = document.getElementById('venue-title');
+      const addrEl = document.getElementById('venue-address');
+      const venueTitle = titleEl ? titleEl.textContent.trim() : 'Singapore Wedding Venue';
+      const venueAddress = addrEl ? addrEl.textContent.trim() : 'Singapore';
+      const q = encodeURIComponent(`${venueTitle} ${venueAddress}`.trim());
+      window.open(`https://www.google.com/maps/search/?api=1&query=${q}`, '_blank', 'noopener,noreferrer');
+      showToast(`Opened Google Maps for ${venueTitle}.`);
+    }
+
+    // PayNow Copy (iframe-safe fallback)
+    function copyPayNowRef() {
+      const num = document.getElementById('card-paynow-number').textContent.trim();
+      const ref = document.getElementById('card-paynow-ref').textContent.trim();
+      const text = `PayNow: ${num} | Ref: ${ref}`;
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(`Copied: ${text}`);
+    }
+
+    // Live Photo Upload
+    function handlePhotoUpload(event) {
+      const input = event && event.target;
+      const file = input && input.files && input.files[0];
+      if (!file) return;
+      const grid = document.getElementById('guest-photo-grid');
+      if (!grid) {
+        input.value = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const card = document.createElement('div');
+        card.className = 'aspect-square rounded-2xl overflow-hidden relative border border-champagne-400/50 bg-cream';
+        card.innerHTML = `<img src="${e.target.result}" alt="Uploaded wedding moment" class="w-full h-full object-cover" /><span class="text-[10px] font-semibold bg-white/85 px-2 py-0.5 rounded-full text-espresso absolute bottom-2 left-2">Just Uploaded</span>`;
+        grid.prepend(card);
+        showToast(`Uploaded "${file.name}" to the live wedding album!`);
+      };
+      reader.readAsDataURL(file);
+      input.value = '';
+    }
+
+    // Guest Wishes & RSVP Sync (Firestore subcollection: weddings/{slug}/rsvps)
+    function renderWishes() {
+      const container = document.getElementById('wishes-list');
+      if (!container) return;
+      container.innerHTML = wishes.map(w => `
+        <div class="p-2.5 rounded-xl bg-cream border border-blush-100 text-xs">
+          <strong class="text-espresso">${w.name}:</strong>
+          <span class="text-taupe"> ${w.text}</span>
+        </div>
+      `).join('');
+    }
+
+    async function loadRsvpsFromFirestore(slug) {
+      if (!db || !slug) return;
+      try {
+        const rsvpsRef = collection(db, 'weddings', slug, 'rsvps');
+        const snap = await getDocs(query(rsvpsRef, orderBy('createdAt', 'desc')));
+        const loadedWishes = [];
+        const loadedGuests = [];
+        snap.forEach((docSnap) => {
+          const d = docSnap.data();
+          loadedGuests.push({
+            id: docSnap.id,
+            name: d.name || 'Guest',
+            phone: d.phone || 'Online RSVP',
+            tier: d.tier || 'colleague',
+            table: d.table || (tableFeatureEnabled ? 'TBD' : 'Free Seating'),
+            status: d.status || 'ATTENDING',
+            pax: d.status === 'ATTENDING' ? (parseInt(d.pax, 10) || 1) : 0,
+            driving: !!d.driving,
+            sent: false,
+          });
+          if (d.wish) {
+            loadedWishes.push({ name: d.name || 'Guest', text: d.wish });
+          }
+        });
+        if (loadedWishes.length > 0) {
+          wishes = loadedWishes;
+          renderWishes();
+        }
+        if (loadedGuests.length > 0) {
+          // Merge Firestore RSVPs with existing CRM list by name
+          loadedGuests.forEach(fg => {
+            const idx = crmGuests.findIndex(g => g.name.toLowerCase() === fg.name.toLowerCase());
+            if (idx >= 0) {
+              crmGuests[idx].status = fg.status;
+              crmGuests[idx].pax = fg.pax;
+              crmGuests[idx].driving = fg.driving;
+            } else {
+              crmGuests.unshift(fg);
+            }
+          });
+          renderCrmTable();
+        }
+      } catch (err) {
+        console.warn('Could not load Firestore RSVPs:', err);
+      }
+    }
+
+    async function submitCardRsvp(event) {
+      event.preventDefault();
+      const name = document.getElementById('rsvp-name').value.trim();
+      const status = document.getElementById('rsvp-status').value;
+      const pax = parseInt(document.getElementById('rsvp-pax').value, 10) || 1;
+      const driving = document.getElementById('rsvp-driving').checked;
+      const wish = document.getElementById('rsvp-wish').value.trim();
+      if (!name) return;
+
+      const existing = crmGuests.find(g => g.name.toLowerCase() === name.toLowerCase());
+      if (existing) {
+        existing.status = status;
+        existing.pax = status === 'ATTENDING' ? pax : 0;
+        existing.driving = driving;
+      } else {
+        crmGuests.unshift({
+          id: 'g_' + Date.now(),
+          name,
+          phone: 'Online RSVP',
+          tier: 'colleague',
+          table: tableFeatureEnabled ? 'TBD' : 'Free Seating',
+          status,
+          pax: status === 'ATTENDING' ? pax : 0,
+          driving,
+          sent: false,
+        });
+      }
+      localStorage.setItem(STORAGE_KEY + '_guests', JSON.stringify(crmGuests));
+
+      if (wish) {
+        wishes.unshift({ name, text: wish });
+        localStorage.setItem(STORAGE_KEY + '_wishes', JSON.stringify(wishes));
+        renderWishes();
+        document.getElementById('rsvp-wish').value = '';
+      }
+      renderCrmTable();
+
+      // Sync to Firestore weddings/{slug}/rsvps
+      const targetSlug = currentSlug || (document.getElementById('cust-slug')?.value.trim() || '');
+      if (db && targetSlug) {
+        try {
+          await addDoc(collection(db, 'weddings', targetSlug, 'rsvps'), {
+            name,
+            status,
+            pax: status === 'ATTENDING' ? pax : 0,
+            driving,
+            wish,
+            createdAt: serverTimestamp(),
+          });
+          showToast(`Thank you ${name}! RSVP synced live to Firestore.`);
+          return;
+        } catch (err) {
+          console.error('Firestore RSVP save failed:', err);
+          showToast(`Saved locally. Firestore sync error: ${err.message}`);
+          return;
+        }
+      }
+      showToast(`Thank you ${name}! RSVP synced to the couple's dashboard.`);
+    }
+
+    // Customizer & Builder Functions
+    function toggleTableFeature(enabled) {
+      tableFeatureEnabled = enabled;
+      const passBanner = document.getElementById('table-pass-banner');
+      if (passBanner) passBanner.classList.toggle('hidden', !enabled);
+      const tableWrap = document.getElementById('crm-table-input-wrap');
+      if (tableWrap) tableWrap.classList.toggle('hidden', !enabled);
+      document.querySelectorAll('.table-col-header').forEach(el => el.classList.toggle('hidden', !enabled));
+      renderCrmTable();
+    }
+
+    function collectFormData() {
+      return {
+        couple: document.getElementById('cust-couple').value.trim() || 'Aisyah & Amirul',
+        parents: document.getElementById('cust-parents').value.trim(),
+        date: document.getElementById('cust-date').value.trim() || 'Saturday, 24 Oct 2026',
+        venueTitle: document.getElementById('cust-venue-title').value.trim(),
+        venueAddr: document.getElementById('cust-venue-addr').value.trim(),
+        venueDropoff: document.getElementById('cust-venue-dropoff').value.trim(),
+        venueMrt: document.getElementById('cust-venue-mrt').value.trim(),
+        venueParking: document.getElementById('cust-venue-parking').value.trim(),
+        morningTitle: document.getElementById('cust-morning-title').value.trim(),
+        morningNote: document.getElementById('cust-morning-note').value.trim(),
+        eveningTitle: document.getElementById('cust-evening-title').value.trim(),
+        eveningNote: document.getElementById('cust-evening-note').value.trim(),
+        paynow: document.getElementById('cust-paynow').value.trim() || '9123 4567',
+        tableFeatureEnabled,
+        theme: currentTheme,
+      };
+    }
+
+    function populateFormAndCard(data) {
+      if (!data) return;
+      if (data.couple) document.getElementById('cust-couple').value = data.couple;
+      if (data.parents !== undefined) document.getElementById('cust-parents').value = data.parents;
+      if (data.date) document.getElementById('cust-date').value = data.date;
+      if (data.venueTitle) document.getElementById('cust-venue-title').value = data.venueTitle;
+      if (data.venueAddr) document.getElementById('cust-venue-addr').value = data.venueAddr;
+      if (data.venueDropoff) document.getElementById('cust-venue-dropoff').value = data.venueDropoff;
+      if (data.venueMrt) document.getElementById('cust-venue-mrt').value = data.venueMrt;
+      if (data.venueParking) document.getElementById('cust-venue-parking').value = data.venueParking;
+      if (data.morningTitle) document.getElementById('cust-morning-title').value = data.morningTitle;
+      if (data.morningNote) document.getElementById('cust-morning-note').value = data.morningNote;
+      if (data.eveningTitle) document.getElementById('cust-evening-title').value = data.eveningTitle;
+      if (data.eveningNote) document.getElementById('cust-evening-note').value = data.eveningNote;
+      if (data.paynow) document.getElementById('cust-paynow').value = data.paynow;
+      if (typeof data.tableFeatureEnabled === 'boolean') {
+        document.getElementById('cust-table-enabled').checked = data.tableFeatureEnabled;
+        toggleTableFeature(data.tableFeatureEnabled);
+      }
+      if (data.theme) setEnvelopeTheme(data.theme, true);
+      applyCustomizerToSite(false);
+    }
+
+    function applyCustomizerToSite(notify = false) {
+      const data = collectFormData();
+      document.getElementById('card-couple-names').textContent = data.couple;
+      const initials = data.couple.split(/&|and/i).map(s => (s.trim()[0] || 'A').toUpperCase()).slice(0, 2).join('&');
+      document.getElementById('envelope-monogram').textContent = initials || 'A&A';
+      if (data.parents) document.getElementById('card-parents-line').textContent = data.parents;
+      document.getElementById('card-date').textContent = data.date;
+      if (data.venueTitle) document.getElementById('venue-title').textContent = data.venueTitle;
+      if (data.venueAddr) document.getElementById('venue-address').textContent = data.venueAddr;
+      if (data.venueDropoff) document.getElementById('venue-dropoff').textContent = data.venueDropoff;
+      if (data.venueMrt) document.getElementById('venue-mrt').textContent = data.venueMrt;
+      if (data.venueParking) document.getElementById('venue-parking').textContent = data.venueParking;
+      if (data.morningTitle) document.getElementById('card-morning-title').textContent = data.morningTitle;
+      if (data.morningNote) document.getElementById('card-morning-note').textContent = data.morningNote;
+      if (data.eveningTitle) document.getElementById('card-evening-title').textContent = data.eveningTitle;
+      if (data.eveningNote) document.getElementById('card-evening-note').textContent = data.eveningNote;
+      document.getElementById('card-paynow-number').textContent = data.paynow;
+
+      localStorage.setItem(STORAGE_KEY + '_custom', JSON.stringify(data));
+      if (notify) showToast('Applied your wedding details to the live e-card!');
+    }
+
+    // Save Draft to Firestore weddings/{slug}
+    async function saveDraftToFirestore() {
+      const slug = document.getElementById('cust-slug').value.trim().toLowerCase();
+      const pin = document.getElementById('cust-pin').value.trim();
+
+      if (!slug) {
+        showToast('Please enter a unique URL slug (e.g., ali-siti).');
+        document.getElementById('cust-slug').focus();
+        return;
+      }
+      if (!/^\d{4}$/.test(pin)) {
+        showToast('Please set a 4-digit numeric Owner PIN to protect your edits.');
+        document.getElementById('cust-pin').focus();
+        return;
+      }
+
+      currentSlug = slug;
+      const payload = {
+        ...collectFormData(),
+        slug,
+        ownerPin: pin,
+        status: currentWeddingStatus === 'paid' ? 'paid' : 'draft',
+        updatedAt: new Date().toISOString(),
+      };
+
+      if (!db) {
+        localStorage.setItem(STORAGE_KEY + '_wedding_' + slug, JSON.stringify(payload));
+        applyStatusUI(payload.status, false);
+        showToast(`Draft saved locally for ?card=${slug} (add FIREBASE_CONFIG to sync online).`);
+        return;
+      }
+
+      try {
+        const docRef = doc(db, 'weddings', slug);
+        const existing = await getDoc(docRef);
+        if (existing.exists()) {
+          const exData = existing.data();
+          if (exData.ownerPin && exData.ownerPin !== pin) {
+            showToast('Incorrect Owner PIN for this existing wedding URL.');
+            return;
+          }
+          payload.status = exData.status || payload.status;
+        }
+        await setDoc(docRef, { ...payload, serverUpdatedAt: serverTimestamp() }, { merge: true });
+        applyStatusUI(payload.status, false);
+        const note = document.getElementById('save-sync-note');
+        if (note) {
+          note.innerHTML = `Saved to cloud! Guest Preview URL: <a href="?card=${encodeURIComponent(slug)}" target="_blank" class="underline font-mono text-espresso">?card=${slug}</a>`;
+        }
+        showToast(`Saved "${slug}" to Firestore! Preview ready.`);
+      } catch (err) {
+        console.error('Firestore save error:', err);
+        showToast(`Save failed: ${err.message}`);
+      }
+    }
+
+    // Load Existing Wedding into Builder (with PIN check)
+    async function loadWeddingForEdit(slugOverride) {
+      const slug = (slugOverride || document.getElementById('cust-slug').value.trim()).toLowerCase();
+      if (!slug) {
+        showToast('Enter your URL slug first (e.g., ali-siti).');
+        return;
+      }
+      document.getElementById('cust-slug').value = slug;
+      currentSlug = slug;
+
+      let data = null;
+      if (db) {
+        try {
+          const snap = await getDoc(doc(db, 'weddings', slug));
+          if (snap.exists()) data = snap.data();
+        } catch (err) {
+          console.warn('Firestore fetch error:', err);
+        }
+      } else {
+        data = JSON.parse(localStorage.getItem(STORAGE_KEY + '_wedding_' + slug) || 'null');
+      }
+
+      if (!data) {
+        showToast(`No wedding found for "${slug}". Fill in details & click Save Draft to create it.`);
+        return;
+      }
+
+      const enteredPin = document.getElementById('cust-pin').value.trim() || prompt(`Enter the 4-digit Owner PIN for "${slug}":`);
+      if (data.ownerPin && enteredPin !== data.ownerPin) {
+        showToast('Incorrect 4-digit Owner PIN. Cannot unlock editor.');
+        return;
+      }
+      document.getElementById('cust-pin').value = data.ownerPin || '';
+      populateFormAndCard(data);
+      applyStatusUI(data.status || 'draft', false);
+      await loadRsvpsFromFirestore(slug);
+      showToast(`Loaded "${slug}" (${(data.status || 'draft').toUpperCase()}) for editing!`);
+    }
+
+    // Publish & Unlock Flow (Redirects to Stripe / HitPay Payment Link)
+    async function publishAndUnlock() {
+      const slug = document.getElementById('cust-slug').value.trim().toLowerCase() || currentSlug;
+      if (!slug) {
+        showToast('Please enter a URL slug and click Save Draft first.');
+        document.getElementById('cust-slug').focus();
+        return;
+      }
+      await saveDraftToFirestore();
+
+      if (!PAYMENT_LINK_URL || PAYMENT_LINK_URL.includes('YOUR_')) {
+        showToast('Set PAYMENT_LINK_URL at the top of index.html to redirect to Stripe/HitPay.');
+        return;
+      }
+      const sep = PAYMENT_LINK_URL.includes('?') ? '&' : '?';
+      const redirectUrl = `${PAYMENT_LINK_URL}${sep}client_reference_id=${encodeURIComponent(slug)}`;
+      window.location.href = redirectUrl;
+    }
+
+    // Live Base URL & Shareable WhatsApp Link Builder
+    function getEffectiveBaseUrl() {
+      const input = document.getElementById('crm-base-url');
+      if (input && input.value.trim()) return input.value.trim().split('?')[0].split('#')[0];
+      if (window.location.protocol.startsWith('http')) {
+        return window.location.origin + window.location.pathname;
+      }
+      return 'https://ikatan.sg/';
+    }
+
+    function saveBaseUrl() {
+      const val = document.getElementById('crm-base-url').value.trim();
+      localStorage.setItem(STORAGE_KEY + '_baseurl', val);
+      showToast('Live Website URL saved for WhatsApp links!');
+    }
+
+    function buildPersonalGuestUrl(guest) {
+      const base = getEffectiveBaseUrl();
+      const slug = currentSlug || (document.getElementById('cust-slug')?.value.trim() || '');
+      if (slug) {
+        return `${base}?card=${encodeURIComponent(slug)}&to=${encodeURIComponent(guest.name)}&tier=${encodeURIComponent(guest.tier)}${tableFeatureEnabled && guest.table ? `&table=${encodeURIComponent(guest.table)}` : ''}`;
+      }
+      const couple = document.getElementById('cust-couple').value.trim() || 'Aisyah & Amirul';
+      const pairs = [
+        ['guest', guest.name],
+        ['tier', guest.tier],
+        ['table', tableFeatureEnabled ? (guest.table || 'TBD') : ''],
+        ['couple', couple],
+      ].filter(([, v]) => v);
+      const encoded = pairs.map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`).join('&');
+      return `${base}?${encoded}#${encoded}`;
+    }
+
+    function launchPersonalWhatsApp(id, mode) {
+      if (currentSlug && currentWeddingStatus !== 'paid') {
+        showToast('Publish & Unlock your wedding card first to activate shareable WhatsApp links.');
+        document.getElementById('customizer')?.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+
+      const g = crmGuests.find(item => item.id === id);
+      if (!g) return;
+      g.sent = true;
+      localStorage.setItem(STORAGE_KEY + '_guests', JSON.stringify(crmGuests));
+      renderCrmTable();
+
+      const couple = document.getElementById('cust-couple').value.trim() || 'Aisyah & Amirul';
+      const date = document.getElementById('cust-date').value.trim() || 'Saturday, 24 Oct 2026';
+      const url = buildPersonalGuestUrl(g);
+      const digits = (g.phone || '').replace(/\D/g, '');
+      const sgPhone = digits.startsWith('65') ? digits : (digits.length === 8 ? '65' + digits : digits);
+
+      let message = '';
+      if (mode === 'reminder') {
+        const seatInfo = tableFeatureEnabled && g.table ? `Your assigned table is *${g.table}*.` : 'Open / Free Seating reception.';
+        message = `Assalamualaikum ${g.name},\n\nWarm reminder for *${couple}'s Walimatulurus* tomorrow (${date}). ${seatInfo}\n\nOpen your live drop-off pin & e-card here:\n${url}`;
+      } else {
+        message = `Assalamualaikum ${g.name},\n\nYou are warmly invited to the Walimatulurus of *${couple}* on ${date}.\n\nTap to unfold your personalized invitation & RSVP:\n${url}`;
+      }
+      window.open(`https://wa.me/${sgPhone}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+      showToast(`Opened WhatsApp for ${g.name} ($0 API fee)!`);
+    }
+
+    // CRM Management
+    function addCrmGuest(event) {
+      event.preventDefault();
+      const name = document.getElementById('crm-name').value.trim();
+      const phone = document.getElementById('crm-phone').value.trim();
+      const tier = document.getElementById('crm-tier').value;
+      const table = tableFeatureEnabled ? (document.getElementById('crm-table').value.trim() || 'TBD') : 'Free Seating';
+      if (!name || !phone) return;
+      crmGuests.unshift({ id: 'g_' + Date.now(), name, phone, tier, table, status: 'PENDING', pax: 2, driving: false, sent: false });
+      localStorage.setItem(STORAGE_KEY + '_guests', JSON.stringify(crmGuests));
+      event.target.reset();
+      renderCrmTable();
+      showToast(`Added ${name} with a unique personalized smart link.`);
+    }
+
+    function deleteCrmGuest(id) {
+      crmGuests = crmGuests.filter(g => g.id !== id);
+      localStorage.setItem(STORAGE_KEY + '_guests', JSON.stringify(crmGuests));
+      renderCrmTable();
+    }
+
+    function setCrmFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        const active = btn.dataset.filter === filter;
+        btn.className = `filter-pill px-3 py-1.5 rounded-full text-[11px] font-bold cursor-pointer ${active ? 'bg-espresso text-white' : 'bg-white text-taupe border border-blush-200'}`;
+      });
+      renderCrmTable();
+    }
+
+    function renderCrmTable() {
+      const tbody = document.getElementById('crm-table-body');
+      if (!tbody) return;
+      const query = (document.getElementById('crm-search')?.value || '').toLowerCase().trim();
+
+      const total = crmGuests.length;
+      const attendingPax = crmGuests.filter(g => g.status === 'ATTENDING').reduce((s, g) => s + (g.pax || 0), 0);
+      const pending = crmGuests.filter(g => g.status === 'PENDING').length;
+      const parking = crmGuests.filter(g => g.status === 'ATTENDING' && g.driving).length;
+      const sent = crmGuests.filter(g => g.sent).length;
+      document.getElementById('kpi-total').textContent = total;
+      document.getElementById('kpi-pax').textContent = attendingPax;
+      document.getElementById('kpi-pending').textContent = pending;
+      document.getElementById('kpi-parking').textContent = parking;
+      document.getElementById('kpi-sent').textContent = sent;
+
+      const filtered = crmGuests.filter(g => {
+        if (currentFilter === 'ATTENDING' && g.status !== 'ATTENDING') return false;
+        if (currentFilter === 'PENDING' && g.status !== 'PENDING') return false;
+        if (currentFilter === 'DECLINED' && g.status !== 'DECLINED') return false;
+        if (currentFilter === 'VIP' && g.tier !== 'vip') return false;
+        if (currentFilter === 'PARKING' && !g.driving) return false;
+        if (query && !(`${g.name} ${g.phone} ${g.table}`.toLowerCase().includes(query))) return false;
+        return true;
+      });
+
+      tbody.innerHTML = filtered.map(g => {
+        const badgeClass = g.status === 'ATTENDING' ? 'bg-sage-100 text-sage-700' : (g.status === 'DECLINED' ? 'bg-blush-100 text-burgundy-700' : 'bg-champagne-100 text-champagne-600');
+        return `
+          <tr class="hover:bg-cream/60">
+            <td class="px-4 py-3">
+              <div class="font-semibold text-espresso">${g.name}</div>
+              <div class="text-[10px] text-taupe">${g.phone}${g.driving ? ' • Driving' : ''}</div>
+            </td>
+            <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${g.tier === 'vip' ? 'bg-sage-100 text-sage-700' : 'bg-cream text-taupe'}">${g.tier === 'vip' ? 'VIP Akad' : 'Walimah'}</span></td>
+            <td class="px-4 py-3 table-col-header ${tableFeatureEnabled ? '' : 'hidden'} text-espresso font-medium">${g.table || 'TBD'}</td>
+            <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${badgeClass}">${g.status}</span></td>
+            <td class="px-4 py-3 font-semibold text-espresso">${g.pax || 0}</td>
+            <td class="px-4 py-3">
+              <div class="flex flex-wrap gap-1.5">
+                <button onclick="launchPersonalWhatsApp('${g.id}','invite')" class="px-2.5 py-1.5 rounded-lg bg-sage-500 text-white text-[10px] font-bold hover:bg-sage-700 cursor-pointer">${g.sent ? 'Resend Invite' : 'Send Invite'}</button>
+                <button onclick="launchPersonalWhatsApp('${g.id}','reminder')" class="px-2.5 py-1.5 rounded-lg bg-cream border border-blush-200 text-espresso text-[10px] font-bold hover:bg-blush-100 cursor-pointer">${tableFeatureEnabled ? 'Send Table #' : 'Send Reminder'}</button>
+              </div>
+            </td>
+            <td class="px-4 py-3 text-right">
+              <button onclick="deleteCrmGuest('${g.id}')" class="text-taupe hover:text-burgundy-700 font-bold text-sm cursor-pointer" title="Remove guest">&times;</button>
+            </td>
+          </tr>
+        `;
+      }).join('') || `<tr><td colspan="7" class="px-4 py-6 text-center text-taupe">No guests match this filter.</td></tr>`;
+    }
+
+    function exportGuestsCsv() {
+      const headers = ['Name', 'Phone', 'Tier', 'Table', 'Status', 'Pax', 'Driving', 'WhatsApp Sent'];
+      const rows = crmGuests.map(g => [g.name, g.phone, g.tier, g.table, g.status, g.pax, g.driving ? 'Yes' : 'No', g.sent ? 'Yes' : 'No']);
+      const csv = [headers, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${currentSlug || 'ikatan'}-guest-list.csv`;
+      a.click();
+      showToast('Exported guest list CSV!');
+    }
+
+    // URL-Driven SaaS Routing:
+    // 1. Guest Mode: ?card=<slug>&to=<GuestName>
+    // 2. Builder Mode: ?mode=build or ?mode=edit&card=<slug>
+    async function initAppRouting() {
+      const rawQuery = window.location.search ? window.location.search.slice(1) : '';
+      const rawHash = window.location.hash ? window.location.hash.slice(1) : '';
+      const qParams = new URLSearchParams(rawQuery);
+      const hParams = new URLSearchParams(rawHash);
+      const getParam = (key) => qParams.get(key) || hParams.get(key) || '';
+
+      const mode = getParam('mode').toLowerCase();
+      const cardSlug = getParam('card').toLowerCase();
+      const guestName = getParam('to') || getParam('guest');
+      const tier = getParam('tier');
+      const table = getParam('table');
+      const couple = getParam('couple');
+
+      // Base URL auto-detect
+      const savedBase = localStorage.getItem(STORAGE_KEY + '_baseurl');
+      const baseInput = document.getElementById('crm-base-url');
+      if (baseInput) {
+        baseInput.value = savedBase || (window.location.protocol.startsWith('http') ? window.location.origin + window.location.pathname : '');
+      }
+
+      // Personalization from URL
+      if (guestName) {
+        activeGuestName = guestName;
+        document.getElementById('rsvp-name').value = guestName;
+        document.getElementById('banner-guest-name').textContent = guestName;
+        document.getElementById('personalized-banner').classList.remove('hidden');
+        document.getElementById('card-paynow-ref').textContent = `Salam Kaut - ${guestName}`;
+      }
+      if (tier === 'vip' || tier === 'colleague') setGuestPersona(tier);
+      if (table) document.getElementById('card-table-label').textContent = table;
+
+      // Mode 1: Guest Mode (?card=<slug> without mode=edit/build)
+      if (cardSlug && mode !== 'edit' && mode !== 'build') {
+        currentSlug = cardSlug;
+        // Hide builder/marketing chrome so guests only see the pure e-card
+        ['site-header', 'top', 'customizer', 'dashboard', 'pricing', 'faq', 'theme-selector-bar', 'showcase-heading'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.classList.add('hidden');
+        });
+        document.getElementById('showcase')?.classList.add('min-h-screen', 'flex', 'items-center');
+
+        let weddingData = null;
+        if (db) {
+          try {
+            const snap = await getDoc(doc(db, 'weddings', cardSlug));
+            if (snap.exists()) weddingData = snap.data();
+          } catch (err) {
+            console.warn('Error fetching wedding:', err);
+          }
+        } else {
+          weddingData = JSON.parse(localStorage.getItem(STORAGE_KEY + '_wedding_' + cardSlug) || 'null');
+        }
+
+        if (weddingData) {
+          populateFormAndCard(weddingData);
+          applyStatusUI(weddingData.status || 'draft', true);
+        } else {
+          applyStatusUI('draft', true);
+        }
+        await loadRsvpsFromFirestore(cardSlug);
+        return;
+      }
+
+      // Mode 2: Builder Edit Mode (?mode=edit&card=<slug>)
+      if (mode === 'edit' && cardSlug) {
+        currentSlug = cardSlug;
+        document.getElementById('cust-slug').value = cardSlug;
+        await loadWeddingForEdit(cardSlug);
+        document.getElementById('customizer')?.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+
+      // Default / Builder Create Mode
+      const savedCustom = JSON.parse(localStorage.getItem(STORAGE_KEY + '_custom') || 'null');
+      if (savedCustom) populateFormAndCard(savedCustom);
+      if (couple) {
+        document.getElementById('cust-couple').value = couple;
+        applyCustomizerToSite(false);
+      }
+      if (mode === 'build') {
+        document.getElementById('customizer')?.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // Expose functions globally for inline HTML handlers inside <script type="module">
+    window.openEnvelope = openEnvelope;
+    window.closeEnvelope = closeEnvelope;
+    window.setEnvelopeTheme = setEnvelopeTheme;
+    window.setCardLang = setCardLang;
+    window.setGuestPersona = setGuestPersona;
+    window.switchCardTab = switchCardTab;
+    window.setVenuePreset = setVenuePreset;
+    window.openGrabToVenue = openGrabToVenue;
+    window.openGoogleMapsVenue = openGoogleMapsVenue;
+    window.copyPayNowRef = copyPayNowRef;
+    window.handlePhotoUpload = handlePhotoUpload;
+    window.submitCardRsvp = submitCardRsvp;
+    window.toggleTableFeature = toggleTableFeature;
+    window.applyCustomizerToSite = applyCustomizerToSite;
+    window.sanitizeSlugInput = sanitizeSlugInput;
+    window.saveDraftToFirestore = saveDraftToFirestore;
+    window.loadWeddingForEdit = loadWeddingForEdit;
+    window.publishAndUnlock = publishAndUnlock;
+    window.saveBaseUrl = saveBaseUrl;
+    window.addCrmGuest = addCrmGuest;
+    window.deleteCrmGuest = deleteCrmGuest;
+    window.setCrmFilter = setCrmFilter;
+    window.renderCrmTable = renderCrmTable;
+    window.launchPersonalWhatsApp = launchPersonalWhatsApp;
+    window.exportGuestsCsv = exportGuestsCsv;
+
+    // Boot
+    window.addEventListener('DOMContentLoaded', () => {
+      renderWishes();
+      renderCrmTable();
+      initAppRouting();
+    });
+  </script>
+</body>
+</html>
